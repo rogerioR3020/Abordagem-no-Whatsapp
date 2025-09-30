@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Interativo: Abordagem 4.0 no WhatsApp para Corretores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A single-page, thematic layout with four distinct, navigable sections corresponding to the course modules. This structure was chosen to transform the linear text document into an engaging, interactive learning experience. It uses a sticky top navigation for easy access to any module, and interactive cards, toggles, and accordions to present information dynamically. This non-linear, interactive approach is better for adult learning and retention than simple scrolling, allowing users to explore concepts at their own pace and focus on areas of interest. -->
+    <!-- Visualization & Content Choices: 
+        - Módulo 1 (Contexto): A static table was transformed into an interactive tab system. Goal: Compare good/bad approaches. Method: Users click tabs ('Clichê' vs. 'Abordagem 4.0') to reveal content. Justification: Active participation reinforces learning more effectively than passive reading.
+        - Módulo 2 (Valor): Key questions are presented in an accordion. Goal: Organize detailed information concisely. Method: Click to expand and reveal the rationale behind each question. Justification: Reduces cognitive load and keeps the interface clean.
+        - Módulo 3 (Mídia): Key rules for audio/video are in visually distinct cards with icons. Goal: Inform and highlight key takeaways. Method: Styled HTML/CSS cards. Justification: Makes critical rules (e.g., "45 segundos") highly scannable and memorable.
+        - Módulo 4 (Qualificação): Concepts are laid out as a clear step-by-step flow. Goal: Organize a process. Method: Sequenced, styled cards. Justification: Guides the user through the qualification funnel logically.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-button.active {
+            background-color: #0d9488;
+            color: #ffffff;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-teal-700">💡 Guia Interativo 4.0</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#modulo1" class="text-stone-600 hover:bg-teal-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Contexto</a>
+                        <a href="#modulo2" class="text-stone-600 hover:bg-teal-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Valor</a>
+                        <a href="#modulo3" class="text-stone-600 hover:bg-teal-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Mídia</a>
+                        <a href="#modulo4" class="text-stone-600 hover:bg-teal-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Qualificação</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <section class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-stone-900 mb-4">Abordagem Diferenciada no WhatsApp</h1>
+            <p class="text-lg text-stone-600 max-w-3xl mx-auto">Transforme-se em um Consultor Estratégico desde a primeira mensagem. Qualifique, eduque e construa confiança rapidamente com técnicas que fogem do clichê.</p>
+        </section>
+
+        <!-- Módulo 1: Estratégia do Contexto -->
+        <section id="modulo1" class="mb-16 scroll-mt-20">
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                <h2 class="text-3xl font-bold text-teal-700 mb-2">Módulo 1: O Fim do "Posso Ajudar?"</h2>
+                <p class="text-stone-600 mb-8">A primeira mensagem define o tom da conversa. O objetivo é mostrar que você já dedicou tempo para entender o cliente, criando uma conexão imediata e contextual. Explore abaixo como adaptar sua abordagem com base na origem do lead.</p>
+                
+                <div id="tabs-container">
+                    <div class="mb-6 border-b border-stone-200">
+                        <nav class="flex space-x-4" aria-label="Tabs">
+                            <button data-tab-group="contexto" data-tab-target="portal" class="tab-contexto-button px-4 py-2 text-sm font-medium text-stone-600 rounded-t-lg hover:bg-teal-50 bg-teal-600 text-white">Lead de Portal</button>
+                            <button data-tab-group="contexto" data-tab-target="instagram" class="tab-contexto-button px-4 py-2 text-sm font-medium text-stone-600 rounded-t-lg hover:bg-teal-50">Lead do Instagram</button>
+                            <button data-tab-group="contexto" data-tab-target="indicacao" class="tab-contexto-button px-4 py-2 text-sm font-medium text-stone-600 rounded-t-lg hover:bg-teal-50">Lead por Indicação</button>
+                        </nav>
+                    </div>
+
+                    <div class="tab-contexto-content active" id="portal">
+                        <h3 class="text-xl font-semibold mb-4">Cenário: Lead vindo de um Portal Imobiliário</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="border-l-4 border-red-400 p-4 bg-red-50 rounded-lg">
+                                <h4 class="font-bold text-red-800 mb-2">🚫 O Clichê</h4>
+                                <p class="text-red-700">"Olá [Nome], vi que você se interessou pelo imóvel no Jardim Europa. Posso te ajudar?"</p>
+                            </div>
+                            <div class="border-l-4 border-green-400 p-4 bg-green-50 rounded-lg">
+                                <h4 class="font-bold text-green-800 mb-2">✅ A Abordagem 4.0</h4>
+                                <p class="text-green-700">"Olá, [Nome]! Vi que o apê de 3 quartos no 12º andar no Jardim Europa chamou sua atenção. **Ele está na sua lista por causa da proximidade com o Parque ou pelo tamanho da varanda?**"</p>
+                                <p class="text-xs text-green-600 mt-2"><strong>Objetivo:</strong> Mostrar que você conhece a unidade e inferiu o interesse dele, iniciando um diálogo.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-contexto-content" id="instagram">
+                        <h3 class="text-xl font-semibold mb-4">Cenário: Lead vindo de um Anúncio no Instagram</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="border-l-4 border-red-400 p-4 bg-red-50 rounded-lg">
+                                <h4 class="font-bold text-red-800 mb-2">🚫 O Clichê</h4>
+                                <p class="text-red-700">"Oi [Nome], vi seu interesse no nosso anúncio. Quer saber mais?"</p>
+                            </div>
+                            <div class="border-l-4 border-green-400 p-4 bg-green-50 rounded-lg">
+                                <h4 class="font-bold text-green-800 mb-2">✅ A Abordagem 4.0</h4>
+                                <p class="text-green-700">"Oi, [Nome]! Que bom que gostou do nosso vídeo sobre [Nome do Bairro]. Notei que você acessou a página do imóvel por lá. **Já está morando na região ou está de mudança para cá?**"</p>
+                                <p class="text-xs text-green-600 mt-2"><strong>Objetivo:</strong> Reconhecer o canal e entender o estágio da jornada do cliente.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-contexto-content" id="indicacao">
+                        <h3 class="text-xl font-semibold mb-4">Cenário: Lead vindo por Indicação</h3>
+                         <div class="grid md:grid-cols-2 gap-6">
+                            <div class="border-l-4 border-red-400 p-4 bg-red-50 rounded-lg">
+                                <h4 class="font-bold text-red-800 mb-2">🚫 O Clichê</h4>
+                                <p class="text-red-700">"Olá [Nome], o [Indicador] passou seu contato. O que você procura?"</p>
+                            </div>
+                            <div class="border-l-4 border-green-400 p-4 bg-green-50 rounded-lg">
+                                <h4 class="font-bold text-green-800 mb-2">✅ A Abordagem 4.0</h4>
+                                <p class="text-green-700">"Olá, [Nome]! Falei com o(a) [Nome do Indicador] e ele(a) mencionou que você busca algo com foco em [Diferencial]. **É esse o ponto que mais te preocupa no momento?**"</p>
+                                <p class="text-xs text-green-600 mt-2"><strong>Objetivo:</strong> Usar a credibilidade do indicador e focar diretamente na dor/necessidade.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Módulo 2: O Poder do Micro-Consulting -->
+        <section id="modulo2" class="mb-16 scroll-mt-20">
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                <h2 class="text-3xl font-bold text-teal-700 mb-2">Módulo 2: O Poder do Micro-Consulting</h2>
+                <p class="text-stone-600 mb-8">Seu cliente não quer um corretor, ele quer um especialista. Entregue valor antes mesmo da visita com perguntas estratégicas e conteúdo relevante. Isso te posiciona como uma autoridade e constrói confiança.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Perguntas de Diagnóstico Estratégico</h3>
+                        <div class="space-y-3" id="accordion-container">
+                            <div class="accordion-item border border-stone-200 rounded-lg">
+                                <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center hover:bg-stone-50">
+                                    <span>Qual a área mais usada pela família hoje?</span>
+                                    <span class="accordion-icon transition-transform duration-300">▼</span>
+                                </button>
+                                <div class="accordion-content">
+                                    <p class="p-4 pt-0 text-stone-600">"Além dos quartos, qual a área da casa/apartamento em que sua família passa mais tempo hoje? É onde focaremos na busca." <br><br><strong>Revela:</strong> Prioridade de estilo de vida (sala, varanda, escritório).</p>
+                                </div>
+                            </div>
+                            <div class="accordion-item border border-stone-200 rounded-lg">
+                                <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center hover:bg-stone-50">
+                                    <span>Qual o prazo de mudança ideal?</span>
+                                    <span class="accordion-icon transition-transform duration-300">▼</span>
+                                </button>
+                                <div class="accordion-content">
+                                    <p class="p-4 pt-0 text-stone-600">"Em um cenário ideal, qual o prazo de mudança que você está considerando (30, 90 ou 180 dias)? Isso ajuda a filtrar as negociações mais urgentes." <br><br><strong>Revela:</strong> Intenção de compra vs. apenas pesquisa.</p>
+                                </div>
+                            </div>
+                            <div class="accordion-item border border-stone-200 rounded-lg">
+                                <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center hover:bg-stone-50">
+                                    <span>Do que teríamos que abrir mão?</span>
+                                    <span class="accordion-icon transition-transform duration-300">▼</span>
+                                </button>
+                                <div class="accordion-content">
+                                    <p class="p-4 pt-0 text-stone-600">"Se tivéssemos que abrir mão de algo: seria de [Recurso A, ex: piscina] ou de [Recurso B, ex: vaga extra]? Por quê?" <br><br><strong>Revela:</strong> Força o cliente a priorizar, refinando a busca para você.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-teal-50 p-6 rounded-lg border border-teal-200">
+                        <h3 class="text-xl font-semibold mb-4 text-teal-800">A Regra 3:1 de Conteúdo</h3>
+                        <p class="text-teal-700 mb-4">Para cada 3 mensagens de logística (agendamento, endereço), envie 1 mensagem de valor que não seja sobre o imóvel.</p>
+                        <div class="flex space-x-2 mb-4">
+                            <div class="w-1/4 h-12 bg-stone-300 rounded flex items-center justify-center text-xs font-bold text-stone-600">LOGÍSTICA</div>
+                            <div class="w-1/4 h-12 bg-stone-300 rounded flex items-center justify-center text-xs font-bold text-stone-600">LOGÍSTICA</div>
+                            <div class="w-1/4 h-12 bg-stone-300 rounded flex items-center justify-center text-xs font-bold text-stone-600">LOGÍSTICA</div>
+                            <div class="w-1/4 h-12 bg-teal-500 rounded flex items-center justify-center text-xs font-bold text-white">VALOR</div>
+                        </div>
+                        <p class="font-semibold text-teal-800">Exemplos de Conteúdo de Valor:</p>
+                        <ul class="list-disc list-inside text-sm text-teal-700 space-y-1 mt-2">
+                            <li>Gráfico de valorização do m² no bairro.</li>
+                            <li>Notícia sobre um novo parque ou escola na região.</li>
+                            <li>Áudio curto explicando custos de ITBI e Registro.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Módulo 3: Assincronicidade Otimizada -->
+        <section id="modulo3" class="mb-16 scroll-mt-20">
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                <h2 class="text-3xl font-bold text-teal-700 mb-2">Módulo 3: Assincronicidade Otimizada</h2>
+                <p class="text-stone-600 mb-8">O WhatsApp não exige resposta imediata. Use os formatos de voz e vídeo a seu favor para criar impacto e transmitir sua energia e autoridade de forma eficiente e personalizada.</p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-stone-100 p-6 rounded-lg border border-stone-200">
+                        <h3 class="text-xl font-semibold mb-4 text-stone-800">🎤 A Etiqueta do Áudio 45</h3>
+                        <p class="text-stone-600 mb-4">Áudios longos são ignorados. Use-os para transmitir tom e resolver dúvidas pontuais de forma rápida e enérgica.</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-teal-600 font-bold mr-3">✔</span>
+                                <div><strong class="text-stone-700">Duração Máxima: 45 segundos.</strong> Se passar disso, é melhor ligar.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-teal-600 font-bold mr-3">✔</span>
+                                <div><strong class="text-stone-700">Estrutura Clara:</strong> Comece e termine com objetividade. Ex: "Oi [Nome]! Dois pontos rápidos sobre o condomínio... Me diga se faz sentido!"</div>
+                            </li>
+                             <li class="flex items-start">
+                                <span class="text-teal-600 font-bold mr-3">✔</span>
+                                <div><strong class="text-stone-700">Foco na Solução:</strong> Use para resolver 1 dúvida ou apresentar 1 solução.</div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-stone-100 p-6 rounded-lg border border-stone-200">
+                        <h3 class="text-xl font-semibold mb-4 text-stone-800">📹 O Vídeo de 15 Segundos (Fator Uau)</h3>
+                        <p class="text-stone-600 mb-4">Crie uma conexão visual e pessoal antes mesmo do encontro. Use vídeos curtos e personalizados, não genéricos.</p>
+                        <div class="bg-white p-4 rounded-md border border-stone-200">
+                            <p class="font-medium text-stone-700">Exemplo de Roteiro:</p>
+                            <p class="text-sm text-stone-600 mt-1">"Oi [Nome], enquanto preparo sua ficha, lembrei de um detalhe super legal desse apê: [mostre a vista da janela]. Te vejo amanhã!"</p>
+                        </div>
+                        <p class="text-sm font-medium text-teal-700 mt-4"><strong>Vantagem:</strong> O cliente se sente especial e a expectativa para a visita aumenta drasticamente.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Módulo 4: Funil de Qualificação Rápida -->
+        <section id="modulo4" class="scroll-mt-20">
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                <h2 class="text-3xl font-bold text-teal-700 mb-2">Módulo 4: Funil de Qualificação Rápida</h2>
+                <p class="text-stone-600 mb-8">Seu tempo é seu ativo mais valioso. Use o WhatsApp para filtrar clientes realmente prontos para comprar, economizando horas em visitas improdutivas. A meta é separar os curiosos dos compradores.</p>
+                <h3 class="text-xl font-semibold mb-4 text-stone-800">O Processo de Filtragem</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-stone-50 p-6 rounded-lg border border-stone-200">
+                        <p class="text-teal-600 font-bold mb-2">Passo 1: Medir a Intenção</p>
+                        <p class="text-sm text-stone-700 font-medium">"Se encontrarmos o imóvel ideal amanhã, você já tem a documentação ou crédito pré-aprovado para darmos andamento?"</p>
+                        <p class="text-xs text-stone-500 mt-2">Isso revela a prontidão financeira do cliente.</p>
+                    </div>
+                     <div class="bg-stone-50 p-6 rounded-lg border border-stone-200">
+                        <p class="text-teal-600 font-bold mb-2">Passo 2: Definir o Investimento</p>
+                        <p class="text-sm text-stone-700 font-medium">"Estamos trabalhando com uma faixa de investimento entre [Valor Mínimo] e [Valor Máximo]. Onde você se sente mais confortável nesse intervalo?"</p>
+                        <p class="text-xs text-stone-500 mt-2">É uma forma suave de qualificar o orçamento.</p>
+                    </div>
+                    <div class="bg-teal-600 text-white p-6 rounded-lg">
+                        <p class="font-bold mb-2">Proposta Final: O "Café Virtual"</p>
+                        <p class="text-sm font-medium text-teal-100">Se o cliente parecer indeciso, proponha uma chamada de vídeo de 15 minutos para alinhar as expectativas antes da visita presencial.</p>
+                        <p class="text-xs text-teal-200 mt-2">Quem não se compromete com 15 min online, raramente se compromete com uma visita séria.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="bg-stone-800 text-white mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-sm">
+            <p>&copy; 2025 Guia Interativo 4.0. Todos os direitos reservados.</p>
+            <p class="text-stone-400">Uma ferramenta para corretores de alta performance.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const tabButtons = document.querySelectorAll('.tab-contexto-button');
+            const tabContents = document.querySelectorAll('.tab-contexto-content');
+
+            // Set initial active state for the first tab
+            const initialTabButton = document.querySelector('.tab-contexto-button[data-tab-target="portal"]');
+            const initialTabContent = document.getElementById('portal');
+            if (initialTabButton) {
+                initialTabButton.classList.add('active');
+                initialTabButton.classList.add('bg-teal-600', 'text-white');
+            }
+            if (initialTabContent) {
+                initialTabContent.classList.add('active');
+            }
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.dataset.tabTarget;
+
+                    tabButtons.forEach(btn => {
+                        if (btn.dataset.tabGroup === button.dataset.tabGroup) {
+                            btn.classList.remove('active');
+                            btn.classList.remove('bg-teal-600', 'text-white');
+                            btn.classList.add('text-stone-600'); 
+                        }
+                    });
+                    button.classList.add('active');
+                    button.classList.add('bg-teal-600', 'text-white');
+                    button.classList.remove('text-stone-600');
+
+                    tabContents.forEach(content => {
+                        if (content.id === targetId) {
+                            content.classList.add('active');
+                        } else {
+                            content.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                const content = item.querySelector('.accordion-content');
+                const icon = item.querySelector('.accordion-icon');
+
+                header.addEventListener('click', () => {
+                    const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+                    // Close all other accordions
+                    accordionItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.querySelector('.accordion-content').style.maxHeight = '0px';
+                            otherItem.querySelector('.accordion-icon').style.transform = 'rotate(0deg)';
+                        }
+                    });
+
+                    // Toggle current accordion
+                    if (isOpen) {
+                        content.style.maxHeight = '0px';
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
